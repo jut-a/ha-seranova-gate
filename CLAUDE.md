@@ -22,6 +22,11 @@ controller via the SERANOVA cloud. Public repo: https://github.com/jut-a/ha-sera
   and `seranova_gate.<IMEI>.events` (the event audit log; per device, kept when the entry is
   removed, trimmed only by the `event_log_days` option).
 - `hacs.json`, `.github/workflows/validate.yaml` (hassfest + HACS action, no ignored checks).
+- `site/` — the landing page `https://jut-a.github.io/ha-seranova-gate/` (`index.html`,
+  `sitemap.xml`), deployed by `.github/workflows/pages.yaml` on pushes to `main` that touch it;
+  the workflow adds `docs/progate.png` and the brand icon. Only `site/` is published — `docs/`
+  stays in the repo. It exists so Google Search Console can be pointed at the project (a
+  github.com repo page can't be verified); keep the `google-site-verification` meta tag.
 - `custom_components/seranova_gate/brand/` — `icon.png` (256 px) + `icon@2x.png` (512 px), an
   original gate + signal glyph (no Home Assistant or Topkodas logos), trimmed, transparent.
 

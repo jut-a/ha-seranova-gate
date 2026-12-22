@@ -13,6 +13,8 @@
 ### Documentation
 - README leads with the product name (Topkodas PROGATE GSM gate controller), names the
   device as it appears in the app, SERA2 and on its label, adds a Lithuanian summary and an FAQ.
+- Project landing page at https://jut-a.github.io/ha-seranova-gate/ (`site/`, deployed by the
+  Pages workflow), so search engines can find the integration.
 
 ## 0.2.5
 
