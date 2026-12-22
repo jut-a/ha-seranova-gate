@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+- Display name is now **Topkodas PROGATE** (was "Seranova Gate (Topkodas PROGATE)") in Home
+  Assistant and the Marketplace. The domain `seranova_gate`, the actions
+  (`seranova_gate.open`, `seranova_gate.get_events`), the `seranova_gate_event` event, entities
+  and stored data are unchanged: existing setups and automations keep working. Restart Home
+  Assistant after updating to see the new name.
+
+### Documentation
+- README and landing page titled "Unofficial Topkodas PROGATE integration for Home Assistant".
+
 ## 0.2.6
 
 ### Added

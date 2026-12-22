@@ -1,1 +1,1 @@
-"""Tests for the Seranova Gate integration."""
+"""Tests for the Topkodas PROGATE integration."""
