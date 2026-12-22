@@ -14,18 +14,19 @@ controller via the SERANOVA cloud. Public repo: https://github.com/jut-a/ha-sera
   - `config_flow.py` — user → pick → codes, reauth, reconfigure, options (outputs + poll).
   - `button.py`, `binary_sensor.py`, `event.py`, `entity.py`, `diagnostics.py`.
   - `translations/en.json` is the only strings file (custom integrations don't use strings.json).
-- `docs/PROTOCOL.md` — everything known about the cloud and device protocol. Update it when
-  you learn something new. `docs/SMS.md` — the PROGATE's SMS commands, summarised from the
-  manual (V-2026-10-15, section 10). `docs/progate.png` — the README picture (Topkodas product
-  photo, credited).
+- `docs/SMS.md` — the PROGATE's SMS commands, summarised from the manual (V-2026-10-15,
+  section 10). `docs/how-it-works.svg` — the README / landing-page diagram (original drawing;
+  no Topkodas photos or logos in the repo).
+- Protocol details live in the maintainer's private notes; the code comments and the hard rules
+  below say what the code relies on. Don't add a protocol write-up to `docs/`.
 - Storage (`.storage/`): `seranova_gate.<entry_id>.seq` (frame counter, deleted with the entry)
   and `seranova_gate.<IMEI>.events` (the event audit log; per device, kept when the entry is
   removed, trimmed only by the `event_log_days` option).
 - `hacs.json`, `.github/workflows/validate.yaml` (hassfest + HACS action, no ignored checks).
 - `site/` — the landing page `https://jut-a.github.io/ha-seranova-gate/` (`index.html`,
   `sitemap.xml`), deployed by `.github/workflows/pages.yaml` on pushes to `main` that touch it;
-  the workflow adds `docs/progate.png` and the brand icon. Only `site/` is published — `docs/`
-  stays in the repo. It exists so Google Search Console can be pointed at the project (a
+  the workflow adds `docs/how-it-works.svg` and the brand icon. Only `site/` is published —
+  `docs/` stays in the repo. It exists so Google Search Console can be pointed at the project (a
   github.com repo page can't be verified); keep the `google-site-verification` meta tag.
 - `custom_components/seranova_gate/brand/` — `icon.png` (256 px) + `icon@2x.png` (512 px), an
   original gate + signal glyph (no Home Assistant or Topkodas logos), trimmed, transparent.

@@ -12,7 +12,7 @@
   <meta property="og:title" content="Topkodas PROGATE (SERANOVA) — Home Assistant integration">
   <meta property="og:description" content="Open a Topkodas PROGATE gate controller from Home Assistant through the SERANOVA cloud, and see who opened the gate and when.">
   <meta property="og:url" content="https://jut-a.github.io/ha-seranova-gate/">
-  <meta property="og:image" content="https://jut-a.github.io/ha-seranova-gate/progate.png">
+  <meta property="og:image" content="https://jut-a.github.io/ha-seranova-gate/icon.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,8 +39,7 @@
     .lead { font-size: 1.1rem; }
     .note { color: var(--muted); font-size: .95rem; }
     figure { margin: 1.5rem 0; text-align: center; }
-    figure img { max-width: 240px; width: 100%; height: auto; }
-    figcaption { color: var(--muted); font-size: .85rem; }
+    figure img { width: 100%; height: auto; }
     .cta { display: inline-block; padding: .6rem 1.1rem; border-radius: .4rem;
            background: var(--accent); color: Canvas; text-decoration: none; font-weight: 600; }
     code { font-size: .92em; }
@@ -59,9 +58,8 @@
   </header>
 
   <figure>
-    <img src="progate.png" width="554" height="554"
-         alt="Topkodas PROGATE GSM gate controller (&quot;GSM Controller&quot;)">
-    <figcaption>Topkodas PROGATE. Product photo: Topkodas.</figcaption>
+    <img src="how-it-works.svg" width="960" height="290"
+         alt="How it works: Home Assistant sends the open command to the SERANOVA cloud, the cloud passes it over mobile data to the PROGATE, whose relay pulses the gate; the PROGATE's access event, sent back through the cloud, confirms the open.">
   </figure>
 
   <p class="note">Also known as the PROGATE "GSM Controller" (its front label), configured with

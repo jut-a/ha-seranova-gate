@@ -1,7 +1,7 @@
 """Constants for the Seranova Gate (Topkodas PROGATE) integration.
 
 The cloud protocol here was decoded from the SERANOVA web app bundle
-(seranova.eu/dist/js/app.*.js); see docs/PROTOCOL.md in the repository.
+(seranova.eu/dist/js/app.*.js).
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ CMD_PREPARE: Final = 2  # sent before every output command, without CODE
 CMD_OUTPUT_PULSE: Final = 6  # VAL "<n>#<seconds>#"
 CMD_SYSTEM: Final = 10  # request (CODE, VAL "") / reply + pushed: outputs / system state
 CMD_EVENT: Final = 14  # pushed: EVENT {CID, TXT}
-# More commands (5 = output level, 11 = sensors) are listed in docs/PROTOCOL.md.
+# Other commands exist (5 = output level, 11 = sensors); this integration does not use them.
 
 # Cloud ERROR field values.
 ERR_UID_NOT_FOUND: Final = 2
