@@ -1,4 +1,4 @@
-"""Seranova Gate: the Topkodas PROGATE gate controller via the SERANOVA cloud."""
+"""Topkodas PROGATE integration: the PROGATE gate controller via the SERANOVA cloud."""
 
 from __future__ import annotations
 
@@ -129,7 +129,7 @@ def _loaded_entry(hass: HomeAssistant, call: ServiceCall) -> SeranovaConfigEntry
     if entry_id := call.data.get(ATTR_CONFIG_ENTRY_ID):
         loaded = [entry for entry in loaded if entry.entry_id == entry_id]
     if not loaded:
-        raise ServiceValidationError("No loaded Seranova Gate entry")
+        raise ServiceValidationError("No loaded Topkodas PROGATE entry")
     if len(loaded) > 1:
         raise ServiceValidationError("Several Seranova systems are set up; pass config_entry_id")
     return loaded[0]

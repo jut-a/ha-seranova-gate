@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: Integration version
-      description: Settings → Devices & services → Seranova Gate (e.g. 0.2.2)
+      description: Settings → Devices & services → Topkodas PROGATE (e.g. 0.2.7)
     validations:
       required: true
   - type: input

@@ -1,4 +1,4 @@
-"""Base entity for Seranova Gate."""
+"""Base entity for the Topkodas PROGATE integration."""
 
 from __future__ import annotations
 

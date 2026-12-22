@@ -1,4 +1,4 @@
-# Topkodas PROGATE (SERANOVA) — Home Assistant integration
+# Unofficial Topkodas PROGATE integration for Home Assistant
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jut-a&repository=ha-seranova-gate&category=integration)
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=seranova_gate)
@@ -75,7 +75,7 @@ kas ir kada atidarė vartus.
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jut-a&repository=ha-seranova-gate&category=integration)
 
 Or by hand: **Settings → Marketplace → Add from link** →
-`https://github.com/jut-a/ha-seranova-gate`, then install **Seranova Gate (Topkodas PROGATE)**.
+`https://github.com/jut-a/ha-seranova-gate`, then install **Topkodas PROGATE**.
 The setup starts right after the install; updates later need a restart.
 
 ### HACS (Home Assistant before 2026.11)
@@ -84,7 +84,7 @@ The setup starts right after the install; updates later need a restart.
 
 Or by hand: HACS → ⋮ → **Custom repositories** → add
 `https://github.com/jut-a/ha-seranova-gate`, category **Integration**, install
-**Seranova Gate (Topkodas PROGATE)** and restart Home Assistant.
+**Topkodas PROGATE** and restart Home Assistant.
 
 ### Manual
 
@@ -95,7 +95,7 @@ folder and restart Home Assistant.
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=seranova_gate)
 
-Or: Settings → Devices & services → **Add integration** → *Seranova Gate*.
+Or: Settings → Devices & services → **Add integration** → *Topkodas PROGATE*.
 
 | Step | What to enter |
 | --- | --- |
@@ -369,7 +369,7 @@ Yes. Every access the PROGATE reports arrives as an event (for example
 
 ### Reporting a problem
 
-1. **Enable debug logging**: Settings → Devices & services → *Seranova Gate* → ⋮ →
+1. **Enable debug logging**: Settings → Devices & services → *Topkodas PROGATE* → ⋮ →
    *Enable debug logging*.
 2. Reproduce the problem (e.g. press the button once).
 3. ⋮ → *Disable debug logging*: Home Assistant downloads the log.

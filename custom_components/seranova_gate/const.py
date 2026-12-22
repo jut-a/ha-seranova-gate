@@ -1,4 +1,4 @@
-"""Constants for the Seranova Gate (Topkodas PROGATE) integration.
+"""Constants for the Topkodas PROGATE integration.
 
 The cloud protocol here was decoded from the SERANOVA web app bundle
 (seranova.eu/dist/js/app.*.js).

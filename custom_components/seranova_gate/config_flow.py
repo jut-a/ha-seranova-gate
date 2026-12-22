@@ -1,4 +1,4 @@
-"""Config, reauth, reconfigure and options flows for Seranova Gate."""
+"""Config, reauth, reconfigure and options flows for the Topkodas PROGATE integration."""
 
 from __future__ import annotations
 

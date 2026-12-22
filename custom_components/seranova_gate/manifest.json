@@ -1,6 +1,6 @@
 {
   "domain": "seranova_gate",
-  "name": "Seranova Gate (Topkodas PROGATE)",
+  "name": "Topkodas PROGATE",
   "categories": ["blinds_curtains", "security_safety.locks_access"],
   "codeowners": ["@jut-a"],
   "config_flow": true,
@@ -10,5 +10,5 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/jut-a/ha-seranova-gate/issues",
   "requirements": [],
-  "version": "0.2.6"
+  "version": "0.2.7"
 }
