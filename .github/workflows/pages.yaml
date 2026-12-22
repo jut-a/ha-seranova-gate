@@ -1,0 +1,45 @@
+name: Pages
+
+# Publishes only site/ (plus the README photo and the brand icon) to
+# https://jut-a.github.io/ha-seranova-gate/ — the landing page that search engines are
+# pointed at. docs/ is deliberately not published.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/progate.png"
+      - "custom_components/seranova_gate/brand/icon.png"
+      - ".github/workflows/pages.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp site/* _site/
+          cp docs/progate.png _site/progate.png
+          cp custom_components/seranova_gate/brand/icon.png _site/icon.png
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topkodas PROGATE (SERANOVA) — Home Assistant integration</title>
+  <meta name="description" content="Unofficial Home Assistant integration for the Topkodas PROGATE GSM gate, barrier and garage door controller. Open the gate through the SERANOVA cloud, no SMS or phone call, and see who opened it and when.">
+  <meta name="google-site-verification" content="Iam0-HIgeQpdBgS4HZHXE7uUjMkT-dG8V54qd0Yz0XQ">
+  <link rel="canonical" href="https://jut-a.github.io/ha-seranova-gate/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Topkodas PROGATE (SERANOVA) — Home Assistant integration">
+  <meta property="og:description" content="Open a Topkodas PROGATE gate controller from Home Assistant through the SERANOVA cloud, and see who opened the gate and when.">
+  <meta property="og:url" content="https://jut-a.github.io/ha-seranova-gate/">
+  <meta property="og:image" content="https://jut-a.github.io/ha-seranova-gate/progate.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Seranova Gate (Topkodas PROGATE) for Home Assistant",
+    "alternateName": ["Topkodas PROGATE Home Assistant integration", "SERANOVA Home Assistant integration", "seranova_gate"],
+    "description": "Unofficial Home Assistant integration for the Topkodas PROGATE GSM gate controller, through the SERANOVA cloud.",
+    "applicationCategory": "HomeAutomationApplication",
+    "operatingSystem": "Home Assistant",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://jut-a.github.io/ha-seranova-gate/",
+    "codeRepository": "https://github.com/jut-a/ha-seranova-gate",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --accent: #0f766e; --muted: #5b6470; }
+    @media (prefers-color-scheme: dark) { :root { --accent: #5eead4; --muted: #a3acb8; } }
+    body { font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .5rem; }
+    h2 { font-size: 1.25rem; margin-top: 2.2rem; }
+    a { color: var(--accent); }
+    .lead { font-size: 1.1rem; }
+    .note { color: var(--muted); font-size: .95rem; }
+    figure { margin: 1.5rem 0; text-align: center; }
+    figure img { max-width: 240px; width: 100%; height: auto; }
+    figcaption { color: var(--muted); font-size: .85rem; }
+    .cta { display: inline-block; padding: .6rem 1.1rem; border-radius: .4rem;
+           background: var(--accent); color: Canvas; text-decoration: none; font-weight: 600; }
+    code { font-size: .92em; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Topkodas PROGATE (SERANOVA) — Home Assistant integration</h1>
+    <p class="lead">An unofficial, free and open-source Home Assistant integration for the
+      <strong>Topkodas PROGATE</strong> GSM gate controller. Open a sliding or swing gate,
+      barrier or garage door from Home Assistant dashboards, automations or voice, through the
+      <strong>SERANOVA</strong> cloud. No SMS, no phone call, no SMS costs. See who opened the
+      gate and when.</p>
+    <p><a class="cta" href="https://github.com/jut-a/ha-seranova-gate">Source code, installation and documentation on GitHub</a></p>
+  </header>
+
+  <figure>
+    <img src="progate.png" width="554" height="554"
+         alt="Topkodas PROGATE GSM gate controller (&quot;GSM Controller&quot;)">
+    <figcaption>Topkodas PROGATE. Product photo: Topkodas.</figcaption>
+  </figure>
+
+  <p class="note">Also known as the PROGATE "GSM Controller" (its front label), configured with
+    SERA2 and controlled with the SERANOVA app (<code>seranova.eu</code>). Works with the
+    default SERA Cloud Service. Not affiliated with or endorsed by UAB Topkodas.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Set up in the Home Assistant UI: sign in with your SERANOVA e-mail and password and pick your system.</li>
+    <li>A button for each PROGATE output (up to four) that pulses it to open the gate.</li>
+    <li>An open counts as successful only when the gate controller itself reports the access, so automations know whether the gate really got the command.</li>
+    <li>Access events (who opened the gate and when), alarms and troubles as Home Assistant entities and events, plus an event log that is never purged.</li>
+    <li>An online sensor and a persistent cloud connection with automatic reconnect.</li>
+    <li>Automation examples: open the gate when arriving home by car, notify on every access, fall back to SMS only when that cannot trigger the gate twice.</li>
+  </ul>
+
+  <h2>Installation</h2>
+  <p>Home Assistant 2026.11 and newer: <strong>Settings → Marketplace → Add from link</strong> →
+    <code>https://github.com/jut-a/ha-seranova-gate</code>, then install
+    <strong>Seranova Gate (Topkodas PROGATE)</strong>. Older versions: add the same link as a
+    HACS custom repository (category Integration). Full instructions, requirements and
+    configuration: <a href="https://github.com/jut-a/ha-seranova-gate#installation">README on GitHub</a>.</p>
+
+  <section lang="lt">
+    <h2>Lietuviškai</h2>
+    <p>Neoficiali Home Assistant integracija Topkodas PROGATE GSM vartų valdikliui.
+      Stumdomus ar varstomus vartus, užkardą (šlagbaumą) ar garažo vartus galite atidaryti
+      iš Home Assistant per SERANOVA debesį, be SMS ir be skambučio, ir matyti, kas ir kada
+      atidarė vartus. Įdiegimas ir dokumentacija:
+      <a href="https://github.com/jut-a/ha-seranova-gate">GitHub</a>.</p>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/jut-a/ha-seranova-gate">github.com/jut-a/ha-seranova-gate</a> ·
+      <a href="https://github.com/jut-a/ha-seranova-gate/releases">Releases</a> ·
+      <a href="https://github.com/jut-a/ha-seranova-gate/blob/main/CHANGELOG.md">Changelog</a> ·
+      MIT licence</p>
+  </footer>
+</body>
+</html>
