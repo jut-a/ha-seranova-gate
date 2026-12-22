@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.6
 
 ### Added
 - Brand icon (`brand/icon.png`, `icon@2x.png`), shown on the integration's page and in the
@@ -15,6 +15,8 @@
   device as it appears in the app, SERA2 and on its label, adds a Lithuanian summary and an FAQ.
 - Project landing page at https://jut-a.github.io/ha-seranova-gate/ (`site/`, deployed by the
   Pages workflow), so search engines can find the integration.
+- The README picture is now an original "how it works" diagram instead of a Topkodas product
+  photo.
 
 ## 0.2.5
 

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" role="img" aria-labelledby="t d">
+  <title id="t">How the integration works</title>
+  <desc id="d">Home Assistant sends the open command to the SERANOVA cloud, the cloud passes it over mobile data to the PROGATE GSM controller, whose relay pulses the gate motor's input. The controller reports the access event back, which confirms the open in Home Assistant.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0f766e"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif; fill: #1f2933; }
+    .t { font-size: 17px; font-weight: 700; }
+    .s { font-size: 12.5px; fill: #52606d; }
+    .l { font-size: 12.5px; fill: #0f766e; font-weight: 600; }
+    .e { font-size: 13px; fill: #b45309; font-weight: 600; }
+    .box { fill: #ffffff; stroke: #c9d2dc; stroke-width: 1.5; }
+    .ic { fill: none; stroke: #0f766e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect x="1" y="1" width="958" height="288" rx="16" fill="#f5f7f9" stroke="#dde3ea"/>
+
+  <!-- 1 Home Assistant (generic house, not the Home Assistant logo) -->
+  <rect class="box" x="20" y="24" width="170" height="150" rx="12"/>
+  <path class="ic" d="M77 76L105 52L133 76M84 70V100H126V70M99 100V86H111V100"/>
+  <text class="t" x="105" y="132" text-anchor="middle">Home Assistant</text>
+  <text class="s" x="105" y="152" text-anchor="middle">button · automation</text>
+
+  <!-- 2 SERANOVA cloud -->
+  <rect class="box" x="270" y="24" width="170" height="150" rx="12"/>
+  <g fill="#cfe9e5">
+    <circle cx="336" cy="82" r="15"/><circle cx="357" cy="72" r="21"/><circle cx="377" cy="84" r="13"/>
+    <rect x="321" y="80" width="69" height="18" rx="9"/>
+  </g>
+  <text class="t" x="355" y="132" text-anchor="middle">SERANOVA cloud</text>
+  <text class="s" x="355" y="152" text-anchor="middle">same as the app</text>
+
+  <!-- 3 GSM gate controller (generic box) -->
+  <rect class="box" x="520" y="24" width="170" height="150" rx="12"/>
+  <rect class="ic" x="580" y="66" width="44" height="38" rx="5"/>
+  <path class="ic" d="M614 66V48"/>
+  <path d="M606 44a11 11 0 0 1 16 0M601 38a18 18 0 0 1 26 0" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="591" cy="78" r="3" fill="#0f766e"/><circle cx="601" cy="78" r="3" fill="#0f766e"/>
+  <path d="M588 94h28" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+  <text class="t" x="605" y="132" text-anchor="middle">PROGATE</text>
+  <text class="s" x="605" y="152" text-anchor="middle">GSM controller · relay</text>
+
+  <!-- 4 Gate -->
+  <rect class="box" x="770" y="24" width="170" height="150" rx="12"/>
+  <path class="ic" d="M818 62H886V100H818ZM832 62V100M846 62V100M860 62V100M874 62V100M808 106H898"/>
+  <text class="t" x="855" y="132" text-anchor="middle">Gate</text>
+  <text class="s" x="855" y="152" text-anchor="middle">motor's pulse input</text>
+
+  <!-- forward path -->
+  <path d="M194 92H264" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="l" x="229" y="82" text-anchor="middle">open</text>
+  <path d="M444 92H514" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="l" x="479" y="82" text-anchor="middle">mobile</text>
+  <text class="l" x="479" y="112" text-anchor="middle">data</text>
+  <path d="M694 92H764" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="l" x="729" y="82" text-anchor="middle">pulse</text>
+
+  <!-- confirmation path -->
+  <path d="M605 178V222H105V182" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#b)"/>
+  <text class="e" x="355" y="246" text-anchor="middle">access event “Access Gained by John (User 1)”</text>
+  <text class="s" x="355" y="266" text-anchor="middle">sent back through the cloud; only this confirms the open, not the cloud’s reply</text>
+</svg>

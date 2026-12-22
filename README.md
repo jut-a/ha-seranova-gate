@@ -19,9 +19,9 @@ atidaryti iš Home Assistant per SERANOVA debesį, be SMS ir be skambučio, ir m
 kas ir kada atidarė vartus.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jut-a/ha-seranova-gate/main/docs/progate.png"
-       alt="Topkodas PROGATE GSM gate controller (&quot;GSM Controller&quot;)" width="280"><br>
-  <sub>Topkodas PROGATE. Product photo: Topkodas.</sub>
+  <img src="https://raw.githubusercontent.com/jut-a/ha-seranova-gate/main/docs/how-it-works.svg"
+       alt="How it works: Home Assistant sends the open command to the SERANOVA cloud, the cloud passes it over mobile data to the PROGATE, whose relay pulses the gate; the PROGATE's access event, sent back through the cloud, confirms the open."
+       width="720">
 </p>
 
 > **Unofficial.** Not affiliated with or endorsed by UAB Topkodas. The cloud protocol was
@@ -324,7 +324,7 @@ pulse stops or reverses the gate. The integration therefore:
   any other access event.
 
 If your PROGATE relay is wired to an "open only" input, extra pulses are harmless and you can
-set the minimum time to `0`. Details in [docs/PROTOCOL.md](docs/PROTOCOL.md).
+set the minimum time to `0`.
 
 ## FAQ
 
