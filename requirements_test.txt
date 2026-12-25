@@ -4,4 +4,4 @@ pytest-homeassistant-custom-component==0.13.375
 # habluetooth 10 renamed util.recover_adapter, which the kit's autouse Bluetooth fixture
 # patches, so every test errors at setup. Pinned to the last version that passed (2026-12-14);
 # drop this when a kit release handles 10.x.
-habluetooth==9.0.0
+habluetooth==10.0.1
