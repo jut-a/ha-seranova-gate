@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Documentation
+- README and landing page: install by searching for Topkodas PROGATE in the Marketplace or
+  HACS, now that the integration is in the default catalog.
+
 ## 0.3.0
 
 Changes asked for in the Home Assistant Marketplace (HACS default) review.
