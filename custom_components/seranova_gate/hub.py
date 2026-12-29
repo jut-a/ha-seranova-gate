@@ -75,7 +75,7 @@ from .const import (
     WEB_BASE,
     output_key,
 )
-from .events import parse_event
+from .events import mask_event, parse_event
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -728,11 +728,15 @@ class SeranovaHub:
                 },
             }
         )
+        # Entities and the bus event are readable by every Home Assistant user and
+        # stored by the recorder: they get the copy with phone numbers and the IMEI
+        # masked. The full text stays in the event log only (admin-only action).
+        public = mask_event(data)
         for handler in list(self._event_listeners):
-            handler(event_type, data)
+            handler(event_type, public)
         self.hass.bus.async_fire(
             EVENT_DEVICE,
-            {"config_entry_id": self.entry.entry_id, "type": event_type, **data},
+            {"config_entry_id": self.entry.entry_id, "type": event_type, **public},
         )
 
     # ---- event audit log -------------------------------------------------

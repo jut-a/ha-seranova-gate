@@ -10,7 +10,8 @@ controller via the SERANOVA cloud. Public repo: https://github.com/jut-a/ha-sera
     (Engine.IO v4) client on aiohttp + `async_probe_system`. No Home Assistant imports.
   - `hub.py` — one persistent connection per config entry: reconnect loop, frame routing,
     command queue (`async_pulse`, `async_poll`), state + event listeners.
-  - `events.py` — CMD 14 event decoding (Contact ID + TXT lines). No HA imports.
+  - `events.py` — CMD 14 event decoding (Contact ID + TXT lines) and `mask_event` /
+    `mask_numbers`. No HA imports.
   - `config_flow.py` — user → pick → codes, reauth, reconfigure, options (outputs + poll).
   - `button.py`, `binary_sensor.py`, `event.py`, `entity.py`, `diagnostics.py`.
   - `translations/en.json` is the only strings file (custom integrations don't use strings.json).
@@ -49,6 +50,16 @@ controller via the SERANOVA cloud. Public repo: https://github.com/jut-a/ha-sera
 2. **No personal data in the repo**: no IMEI, ICCID, App Key, user codes, phone numbers,
    e-mail addresses, real names or captured diagnostics — in code, tests, docs, commits or
    issue text. Use placeholders (`864000000000000`, `John`).
+   **The same holds at runtime for what every Home Assistant user can read**: entity states
+   and attributes and the `seranova_gate_event` bus event get `mask_event(...)` (phone numbers
+   and the IMEI in the event text down to their last three digits; the device registry still
+   has the IMEI as the serial number) — the hub masks once in `_dispatch_event`, and
+   the Last event sensor and the Event entity mask again what they restore. Only the event log
+   keeps the full text, and `seranova_gate.get_events` is an admin service. Secrets (password,
+   App Key, user code) go in password selectors and are never put back into a form, also not
+   after an error. These were
+   the two findings of the Marketplace review (0.3.0); `tests/test_privacy.py` and
+   `tests/test_config_flow.py` hold them.
 3. Keep `requirements: []`. HA's aiohttp is enough; don't add python-socketio.
 4. Everything runs in the event loop; no blocking I/O.
 5. Never commit, tag or push without the owner's explicit approval; propose the commit
@@ -62,8 +73,12 @@ Automated (CI runs pytest and ruff on every push):
   requirements_test.txt` (HA's test kit, **Python 3.14**; on a 3.13 host install
   `pytest-homeassistant-custom-component==0.13.316`, the last 3.13 build) and drives
   `SeranovaHub.async_pulse` through a fake socket. **Without the kit the module is silently
-  skipped** — check for "1 skipped". **Its assertions encode hard rule 1 — CMD 6 is written
-  exactly once in every scenario; never weaken them to make a change pass.**
+  skipped** — check for "skipped" in the summary. **Its assertions encode hard rule 1 — CMD 6
+  is written exactly once in every scenario; never weaken them to make a change pass.**
+  `tests/test_privacy.py` (what entities, the bus event and `get_events` give away) and
+  `tests/test_config_flow.py` (no secret on screen) need the kit too and set the entry up for
+  real with the cloud patched out. In a test the first user created is the owner, so create
+  the admin before the non-admin.
 - `ruff check .` (config in `pyproject.toml`; HA-style import order, line length 100).
 - Dependabot (`.github/dependabot.yml`) opens `chore:` PRs — GitHub Actions monthly, the
   pinned test kit in `requirements_test.txt` weekly. A red test-kit bump means a new Home

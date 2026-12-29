@@ -40,9 +40,10 @@ kas ir kada atidarė vartus.
 - **Event entity** for everything the device reports (access granted / denied, alarms,
   troubles, restores, tests), decoded into readable fields such as
   `message: "Access Gained by John (User 1)"`. Also fired as the `seranova_gate_event` bus event.
+  Phone numbers in them are masked to their last three digits.
 - **Last event** and **Last event time** sensors.
 - **Event log** kept outside the recorder, so it is never purged (forever by default, or for
-  a number of days), read with the `seranova_gate.get_events` action.
+  a number of days), read with the `seranova_gate.get_events` action (administrators only).
 - `seranova_gate.open` action with an optional response, so automations can fall back to
   SMS or a phone call **only when it is safe** (see below).
 - No extra Python requirements.
@@ -113,7 +114,9 @@ both were set back to `123456` — see [docs/SMS.md](docs/SMS.md).
 **minimum time between pulses** (default 30 s, `0` = off; see Safety) and how many days the
 **event log** keeps events (default `0` = forever).
 **Reconfigure** changes the login, the codes or the name; if the password stops working,
-Home Assistant asks you to sign in again.
+Home Assistant asks you to sign in again. The App Key and the user code are typed into
+password fields and are never shown again: in Reconfigure, leave the password, the App Key
+or the user code empty to keep the stored one.
 
 ## Entities
 
@@ -121,9 +124,9 @@ Home Assistant asks you to sign in again.
 | --- | --- |
 | `button.<system>_<output>` | Pulses the output. Raises an error if the device did not confirm it. |
 | `binary_sensor.<system>_online` | Connectivity: on when the device itself answered the last state request (each poll and before every pulse) or sent an event; the cloud's quick replies do not count. Holds its state through a short reconnect. Attributes: `last_seen` (last frame from the device), `last_error`. |
-| `sensor.<system>_last_event` | Text of the last device event, e.g. `Access Gained by John (User 1)`; shows in the logbook and history, restored after a restart. Attributes: `event_type`, `subject`, `user_or_zone`, `code`, `device_time`. |
+| `sensor.<system>_last_event` | Text of the last device event, e.g. `Access Gained by John (User 1)`; shows in the logbook and history, restored after a restart. Phone numbers are masked (see [Phone numbers and who can read them](#phone-numbers-and-who-can-read-them)). Attributes: `event_type`, `subject`, `user_or_zone`, `code`, `device_time`. |
 | `sensor.<system>_last_event_time` | When the last device event happened, by the gate controller's own clock (timestamp: dashboards show "3 minutes ago"); restored after a restart. |
-| `event.<system>_event` | Last device event. Types: `access_granted`, `access_denied`, `alarm`, `trouble`, `restore`, `test`, `event`. Attributes: `message`, `subject`, `subject_detail`, `user_or_zone`, `partition`, `description`, `object`, `code`, `cid`, `device_time`, `text`. |
+| `event.<system>_event` | Last device event. Types: `access_granted`, `access_denied`, `alarm`, `trouble`, `restore`, `test`, `event`. Attributes: `message`, `subject`, `subject_detail`, `user_or_zone`, `partition`, `description`, `object`, `code`, `cid`, `device_time`, `text`. Phone numbers are masked. |
 
 ## The `seranova_gate.open` action
 
@@ -299,8 +302,27 @@ logged: 412   # entries in the log
 
 Events the device sent while Home Assistant was not connected to the cloud are missing (the
 cloud does not replay them); the event log in the SERANOVA app / SERA2 is the complete record.
-The log holds names and phone numbers as the device reports them, so it is left out of the
-diagnostics (only its size is there).
+
+### Phone numbers and who can read them
+
+The gate controller adds the caller's phone number to an access made by phone call
+(`User 1 Tel:+370…`, always in international form) and its own IMEI to the text of the
+periodic test event. Entity states and
+attributes can be read by every Home Assistant user and are stored by the recorder, so the
+integration masks these numbers before they get there:
+
+| Where | What it holds |
+| --- | --- |
+| Last event sensor, Event entity, `seranova_gate_event` bus event | Numbers of 7 or more digits masked to their last three: `Access Gained by John (User 1 Tel:+********123)`. Names, the user number and the firmware version (`FW:…`, as the device reports it) stay. |
+| Event log, `seranova_gate.get_events` | The text as the device sent it, full numbers included. Only administrators can call the action; automations and scripts that run without a user can too. A script started by a non-admin user from a dashboard is refused. |
+| Diagnostics | Only the size of the event log; names and identifiers are redacted. |
+
+The masking is about the event text. The IMEI itself is still the device's serial number on
+its device page, as with other integrations.
+
+A state that an older version stored with the full number is masked when Home Assistant
+restores it after a restart. What the recorder already holds from before the update leaves
+with its normal purge (`purge_keep_days`, 10 days by default).
 
 ## Safety
 

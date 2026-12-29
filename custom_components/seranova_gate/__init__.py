@@ -23,6 +23,7 @@ from homeassistant.exceptions import (
 )
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
@@ -181,7 +182,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         )
         return {"events": events, "count": len(events), "logged": len(hub.event_log)}
 
-    hass.services.async_register(
+    # The event log is the one place that keeps full phone numbers, so reading it
+    # is for administrators (and automations, which run without a user).
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_GET_EVENTS,
         _async_get_events,
