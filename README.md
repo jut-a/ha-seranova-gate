@@ -73,19 +73,19 @@ kas ir kada atidarė vartus.
 
 ### Marketplace (Home Assistant 2026.11 and newer)
 
+**Settings → Marketplace**, search for **Topkodas PROGATE** and install it.
+The setup starts right after the install; updates later need a restart.
+
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jut-a&repository=ha-seranova-gate&category=integration)
 
-Or by hand: **Settings → Marketplace → Add from link** →
-`https://github.com/jut-a/ha-seranova-gate`, then install **Topkodas PROGATE**.
-The setup starts right after the install; updates later need a restart.
+Not in the search results? Use the button above, or **Add from link** →
+`https://github.com/jut-a/ha-seranova-gate`.
 
 ### HACS (Home Assistant before 2026.11)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jut-a&repository=ha-seranova-gate&category=integration)
+Open **HACS**, search for **Topkodas PROGATE**, download it and restart Home Assistant.
 
-Or by hand: HACS → ⋮ → **Custom repositories** → add
-`https://github.com/jut-a/ha-seranova-gate`, category **Integration**, install
-**Topkodas PROGATE** and restart Home Assistant.
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jut-a&repository=ha-seranova-gate&category=integration)
 
 ### Manual
 
