@@ -46,7 +46,6 @@ from .const import (
     CONF_PULSE_LOCKOUT,
     CONF_SYSTEM_NAME,
     CONF_USER_CODE,
-    DEFAULT_APP_KEY,
     DEFAULT_OPTIONS,
     DOMAIN,
     MAX_OUTPUTS,
@@ -64,6 +63,7 @@ _EMAIL = TextSelector(TextSelectorConfig(type=TextSelectorType.EMAIL, autocomple
 _PASSWORD = TextSelector(
     TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="current-password")
 )
+# App Key and user code: access codes of the gate controller, never shown on screen.
 _CODE = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="off"))
 
 _PROBE_ERRORS = {
@@ -193,6 +193,10 @@ class SeranovaConfigFlow(ConfigFlow, domain=DOMAIN):
             name = (user_input.get(CONF_SYSTEM_NAME) or "").strip() or f"PROGATE {imei[-4:]}"
             if not _IMEI_RE.match(imei):
                 errors[CONF_IMEI] = "invalid_imei"
+            elif not app_key:  # only spaces, which a password field does not show
+                errors[CONF_APP_KEY] = "invalid_app_key"
+            elif not user_code:
+                errors[CONF_USER_CODE] = "invalid_user_code"
             else:
                 await self.async_set_unique_id(imei)
                 self._abort_if_unique_id_configured()
@@ -219,16 +223,16 @@ class SeranovaConfigFlow(ConfigFlow, domain=DOMAIN):
         schema: dict[Any, Any] = {}
         if known_imei is None:
             schema[vol.Required(CONF_IMEI)] = _TEXT
-        schema[vol.Required(CONF_APP_KEY)] = _TEXT
+        schema[vol.Required(CONF_APP_KEY)] = _CODE
         schema[vol.Required(CONF_USER_CODE)] = _CODE
         schema[vol.Optional(CONF_SYSTEM_NAME)] = _TEXT
-        suggested = {
-            CONF_APP_KEY: str(system.get("appkey") or system.get("APPKEY") or DEFAULT_APP_KEY),
-            CONF_USER_CODE: str(system.get("ucode") or system.get("UCODE") or ""),
-            CONF_SYSTEM_NAME: system.get("SysName") or system.get("name") or "",
-        }
+        # The codes are typed in, never filled in for the user.
+        suggested = {CONF_SYSTEM_NAME: system.get("SysName") or system.get("name") or ""}
         if user_input:
-            suggested.update(user_input)
+            # After an error the form keeps what was typed, except the codes.
+            suggested.update(
+                {k: v for k, v in user_input.items() if k not in (CONF_APP_KEY, CONF_USER_CODE)}
+            )
         return self.async_show_form(
             step_id="codes",
             data_schema=self.add_suggested_values_to_schema(vol.Schema(schema), suggested),
@@ -269,14 +273,15 @@ class SeranovaConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Change the login, the access codes or the name."""
+        """Change the login, the access codes or the name; stored secrets are not shown."""
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
             email = user_input[CONF_EMAIL].strip()
             password = user_input.get(CONF_PASSWORD) or entry.data[CONF_PASSWORD]
-            app_key = user_input[CONF_APP_KEY].strip()
-            user_code = (user_input.get(CONF_USER_CODE) or entry.data[CONF_USER_CODE]).strip()
+            # Empty, or only spaces (invisible in a password field), keeps the stored one.
+            app_key = (user_input.get(CONF_APP_KEY) or "").strip() or entry.data[CONF_APP_KEY]
+            user_code = (user_input.get(CONF_USER_CODE) or "").strip() or entry.data[CONF_USER_CODE]
             name = (user_input.get(CONF_SYSTEM_NAME) or "").strip() or entry.title
             try:
                 self._token, _ = await self._login(email, password)
@@ -305,16 +310,13 @@ class SeranovaConfigFlow(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_EMAIL): _EMAIL,
                 vol.Optional(CONF_PASSWORD): _PASSWORD,
-                vol.Required(CONF_APP_KEY): _TEXT,
+                vol.Optional(CONF_APP_KEY): _CODE,
                 vol.Optional(CONF_USER_CODE): _CODE,
                 vol.Optional(CONF_SYSTEM_NAME): _TEXT,
             }
         )
-        suggested = {
-            CONF_EMAIL: entry.data[CONF_EMAIL],
-            CONF_APP_KEY: entry.data[CONF_APP_KEY],
-            CONF_SYSTEM_NAME: entry.title,
-        }
+        # Password, App Key and user code stay empty: empty keeps the stored one.
+        suggested = {CONF_EMAIL: entry.data[CONF_EMAIL], CONF_SYSTEM_NAME: entry.title}
         return self.async_show_form(
             step_id="reconfigure",
             data_schema=self.add_suggested_values_to_schema(schema, suggested),

@@ -34,7 +34,7 @@
       },
       "reconfigure": {
         "title": "Login and access codes",
-        "description": "IMEI: {imei}\n\nLeave the password or user code empty to keep the current one.",
+        "description": "IMEI: {imei}\n\nLeave the password, App Key or user code empty to keep the current one.",
         "data": {
           "email": "E-mail",
           "password": "Password",
@@ -143,7 +143,7 @@
     },
     "get_events": {
       "name": "Get logged events",
-      "description": "Returns events from the gate controller's event log, newest first. The log is kept outside the recorder and is not purged (see the integration's options for how long it keeps events). Events the device sent while Home Assistant was not connected are missing; the SERANOVA event log is the complete record.",
+      "description": "Returns events from the gate controller's event log, newest first. The log is kept outside the recorder and is not purged (see the integration's options for how long it keeps events). Events the device sent while Home Assistant was not connected are missing; the SERANOVA event log is the complete record. The log holds full phone numbers, so only administrators (and automations) can call this action.",
       "fields": {
         "config_entry_id": {
           "name": "System",

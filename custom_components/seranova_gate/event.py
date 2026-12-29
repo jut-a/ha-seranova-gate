@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.event import EventEntity
+from homeassistant.components.event import EventEntity, EventExtraStoredData
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import SeranovaConfigEntry
 from .const import EVENT_TYPES
 from .entity import SeranovaEntity
+from .events import mask_event
 from .hub import SeranovaHub
 
 
@@ -38,7 +39,17 @@ class SeranovaDeviceEvent(SeranovaEntity, EventEntity):
         await super().async_added_to_hass()
         self.async_on_remove(self.hub.async_add_event_listener(self._handle_event))
 
+    async def async_get_last_event_data(self) -> EventExtraStoredData | None:
+        """The stored last event, masked: one stored by 0.2.x holds the full number."""
+        data = await super().async_get_last_event_data()
+        if data is None or not data.last_event_attributes:
+            return data
+        return EventExtraStoredData(
+            data.last_event_type, mask_event(dict(data.last_event_attributes))
+        )
+
     @callback
     def _handle_event(self, event_type: str, data: dict[str, Any]) -> None:
+        # `data` comes from the hub with phone numbers and the IMEI already masked.
         self._trigger_event(event_type, data)
         self.async_write_ha_state()

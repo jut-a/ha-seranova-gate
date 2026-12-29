@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.0
+
+Changes asked for in the Home Assistant Marketplace (HACS default) review.
+
+### Changed
+- **Phone numbers are masked in entities and events.** The Last event sensor, the Event entity
+  and the `seranova_gate_event` bus event now carry numbers of 7 or more digits masked to
+  their last three (`Access Gained by John (User 1 Tel:+********123)`): every Home Assistant
+  user can read entity states, and the recorder stores them. The IMEI in the text of the
+  periodic test event is masked the same way (it stays the serial number on the device page);
+  names, the user number and the firmware version as the device reports it (`FW:…`) are
+  unchanged.
+  An automation that compares the full number has to switch to the user name or number
+  (`subject`, `user_or_zone`); one that only checks for `Tel:` keeps working. A state stored by
+  an older version is masked when it is restored after the restart.
+- **`seranova_gate.get_events` is for administrators.** The event log is the one place that
+  keeps full phone numbers. Automations and scripts running without a user can still call the
+  action; a call made by a non-admin user is refused.
+- **The App Key is entered in a password field**, in setup and in Reconfigure, and the stored
+  key is no longer shown in the Reconfigure form: leave the field empty to keep it, as with
+  the password and the user code. Setup no longer fills in the App Key or the user code, and
+  does not put them back into the form after an error.
+
+### Fixed
+- Reconfigure: an App Key or user code of only spaces no longer replaces the stored one with
+  an empty value.
+
+### Documentation
+- README: "Phone numbers and who can read them".
+
 ## 0.2.7
 
 ### Changed

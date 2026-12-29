@@ -24,7 +24,6 @@ CONF_POLL_MINUTES: Final = "poll_minutes"
 CONF_PULSE_LOCKOUT: Final = "pulse_lockout"
 CONF_EVENT_LOG_DAYS: Final = "event_log_days"
 
-DEFAULT_APP_KEY: Final = "123456"
 DEFAULT_POLL_MINUTES: Final = 10
 DEFAULT_PULSE_SECONDS: Final = 2
 # Minimum seconds between two pulses (also after any access the device reports):

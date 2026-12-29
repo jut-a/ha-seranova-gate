@@ -1,4 +1,7 @@
-"""Last device event: its text, e.g. "Access Gained by John (User 1)", and its time."""
+"""Last device event: its text, e.g. "Access Gained by John (User 1)", and its time.
+
+The hub hands over events with phone numbers and the IMEI already masked.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +15,7 @@ from homeassistant.util import dt as dt_util
 
 from . import SeranovaConfigEntry
 from .entity import SeranovaEntity
+from .events import mask_event, mask_numbers
 from .hub import SeranovaHub, event_time, logged_time
 
 # Attributes carried from the decoded event (the full set stays on the event entity).
@@ -43,12 +47,14 @@ class SeranovaLastEventSensor(SeranovaEntity, RestoreSensor):
     async def async_added_to_hass(self) -> None:
         """Restore the last text, then follow new events."""
         await super().async_added_to_hass()
+        # Masked again on the way in: a state stored by 0.2.x holds the full number.
         if (data := await self.async_get_last_sensor_data()) is not None:
-            self._attr_native_value = data.native_value
+            value = data.native_value
+            self._attr_native_value = mask_numbers(value) if isinstance(value, str) else value
         if (state := await self.async_get_last_state()) is not None:
-            self._attr_extra_state_attributes = {
-                key: state.attributes[key] for key in _ATTRS if key in state.attributes
-            }
+            self._attr_extra_state_attributes = mask_event(
+                {key: state.attributes[key] for key in _ATTRS if key in state.attributes}
+            )
         self.async_on_remove(self.hub.async_add_event_listener(self._handle_event))
 
     @callback
